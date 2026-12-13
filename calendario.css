@@ -1,0 +1,386 @@
+@import url('https://googleapis.com');
+
+:root {
+    --fondo-1: #12071f;
+    --fondo-2: #2a0e42;
+    --rosa-borde: #ff87ab;
+    --dorado-1: #bf953f;
+    --dorado-2: #fcf6ba;
+    --dorado-3: #b38728;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, var(--fondo-2), var(--fondo-1));
+    color: #fff;
+    min-height: 100vh;
+    padding: 30px 15px 60px;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    color: #ffccd5;
+    text-shadow: 0 4px 15px rgba(255, 117, 143, 0.4);
+    margin-bottom: 8px;
+}
+
+.subtitulo {
+    color: #e0aaff;
+    font-size: 0.95rem;
+    font-weight: 300;
+}
+
+.calendario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 18px;
+    max-width: 880px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+/* Puertas normales */
+.puerta-contenedor {
+    height: 150px;
+    position: relative;
+    cursor: pointer;
+    border-radius: 16px;
+}
+
+.puerta-interior {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+    border: 2px dashed rgba(255, 204, 213, 0.4);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #ffccd5;
+}
+
+.puerta-tapa {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #e63973, #a4133c);
+    border: 2px solid var(--rosa-borde);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    transform-origin: left center;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+    z-index: 2;
+}
+
+.puerta-contenedor:hover .puerta-tapa {
+    box-shadow: 0 12px 25px rgba(255, 77, 109, 0.5);
+}
+
+.puerta-contenedor.abierta .puerta-tapa {
+    transform: rotateY(-115deg);
+    pointer-events: none;
+}
+
+.numero-dia {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.mes-texto {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+    opacity: 0.9;
+}
+
+.candado {
+    margin-top: 6px;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   LOS 3 REGALOS ESPECIALES (29, 31 Y 1 ENE)
+   ========================================= */
+
+/* 1. REGALO ANIVERSARIO (29 DIC - Rubí / Rosa Brillante) */
+.regalo-aniversario {
+    grid-column: span 2;
+}
+.regalo-aniversario .puerta-tapa {
+    background: linear-gradient(135deg, #ff0a54, #ff477e, #ff7096);
+    border: 3px solid #ffe5ec;
+    box-shadow: 0 0 25px rgba(255, 10, 84, 0.6);
+}
+
+/* 2. REGALO FIN DE AÑO (31 DIC - Plata / Champán) */
+.regalo-findeano {
+    grid-column: span 2;
+}
+.regalo-findeano .puerta-tapa {
+    background: linear-gradient(135deg, #8e9eab, #eef2f3, #b8c6db);
+    color: #1f2421;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 25px rgba(238, 242, 243, 0.5);
+}
+
+/* 3. REGALO AÑO NUEVO (1 ENERO - Dorado Gigante con Lazo) */
+.regalo-dorado {
+    grid-column: 1 / -1;
+    height: 185px;
+    margin-top: 8px;
+}
+
+.regalo-dorado .puerta-tapa {
+    background: linear-gradient(135deg, var(--dorado-1), var(--dorado-2), var(--dorado-3), var(--dorado-2));
+    background-size: 200% 200%;
+    border: 3px solid #fff3b0;
+    color: #422800;
+    box-shadow: 0 0 35px rgba(255, 215, 0, 0.6);
+    animation: brilloDorado 4s ease infinite;
+}
+
+.regalo-dorado .puerta-tapa::before {
+    content: "";
+    position: absolute;
+    width: 28px;
+    height: 100%;
+    background: rgba(201, 24, 74, 0.85);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.regalo-dorado .puerta-tapa::after {
+    content: "";
+    position: absolute;
+    height: 28px;
+    width: 100%;
+    background: rgba(201, 24, 74, 0.85);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.etiqueta-especial {
+    position: relative;
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.9);
+    color: #3a0ca3;
+    padding: 8px 18px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.regalo-aniversario .etiqueta-especial { color: #a4133c; }
+.regalo-findeano .etiqueta-especial { color: #2b2d42; }
+.regalo-dorado .etiqueta-especial {
+    background: rgba(255, 248, 220, 0.95);
+    color: #422800;
+    border: 2px solid #b38728;
+    padding: 10px 24px;
+}
+
+@keyframes brilloDorado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes vibrar {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+.vibrar {
+    animation: vibrar 0.3s ease;
+}
+
+/* Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 4, 18, 0.85);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.modal-tarjeta {
+    background: #fff0f3;
+    color: #4a0e1e;
+    max-width: 450px;
+    width: 100%;
+    padding: 35px 28px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    animation: zoomIn 0.35s ease;
+    border: 3px solid #ff8fa3;
+}
+
+.modal-tarjeta.es-dorado {
+    background: linear-gradient(180deg, #fffdf0 0%, #fff3b0 100%);
+    border: 4px solid #d4af37;
+    color: #422800;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-etiqueta {
+    display: inline-block;
+    background: #ffccd5;
+    color: #a4133c;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.modal-tarjeta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    margin-bottom: 14px;
+    color: #c9184a;
+}
+
+.modal-tarjeta.es-dorado h2 { color: #996515; }
+
+.modal-tarjeta p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.btn-cerrar {
+    background: #c9184a;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-cerrar:hover {
+    background: #a4133c;
+    transform: translateY(-2px);
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #2b1042;
+    border: 1px solid #ff8fa3;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+    z-index: 200;
+}
+
+.toast.mostrar {
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 500px) {
+    .regalo-aniversario, .regalo-findeano {
+        grid-column: 1 / -1;
+    }
+}
+
+.modal-tarjeta {
+    background: #fff0f3;
+    color: #4a0e1e;
+    max-width: 480px;
+    width: 100%;
+    max-height: 85vh; /* Evita que se salga de la pantalla del móvil */
+    overflow-y: auto; /* Permite deslizar hacia abajo si el texto es largo */
+    padding: 32px 25px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    animation: zoomIn 0.35s ease;
+    border: 3px solid #ff8fa3;
+}
+
+.modal-tarjeta p {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    margin-bottom: 25px;
+    white-space: pre-line; /* Respeta los saltos de línea de poemas y cartas */
+    text-align: left; /* Hace que los textos largos sean mucho más fáciles de leer */
+}
+
+/* Estilos para fotos y canciones dentro de las tarjetas */
+.modal-foto {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    border: 3px solid #ff8fa3;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.btn-cancion {
+    display: inline-block;
+    background: #1db954;
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-top: 15px;
+    box-shadow: 0 4px 12px rgba(29, 185, 84, 0.4);
+    transition: transform 0.2s;
+}
+
+.btn-cancion:hover {
+    transform: scale(1.05);
+}
+
+audio {
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 25px;
+}
+
+

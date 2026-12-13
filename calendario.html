@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 Días Contigo ❤️ - Despedida y Año Nuevo</title>
+    <link rel="stylesheet" href="calendario.css">
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+    <header>
+        <h1>✨ 24 Días Hacia Nuestro Nuevo Año ✨</h1>
+        <p class="subtitulo">Un recuerdo, un plan o un deseo cada día hasta empezar el año juntos ❤️</p>
+    </header>
+
+    <main>
+        <div class="calendario" id="calendario"></div>
+    </main>
+
+    <!-- Ventana emergente (Modal) para leer la sorpresa -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-tarjeta" id="modal-tarjeta">
+            <span class="modal-etiqueta" id="modal-dia"></span>
+            <h2 id="modal-titulo"></h2>
+            <p id="modal-mensaje"></p>
+            <button class="btn-cerrar" onclick="cerrarModal()">Guardar en el corazón ❤️</button>
+        </div>
+    </div>
+
+    <!-- Aviso si intenta abrir un día futuro -->
+    <div class="toast" id="toast">🔒 ¡Aún no puedes abrir este día! Sé paciente ❤️</div>
+
+    <script src="calendario.js"></script>
+</body>
+</html>
+
