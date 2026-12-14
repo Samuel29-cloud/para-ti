@@ -283,8 +283,9 @@ sorpresas.forEach((item) => {
         puerta.classList.add("abierta");
     }
 
-    const fechaPuerta = new Date(item.anio, item.mes - 1, item.dia);
-    const disponible = MODO_PRUEBA || (fechaHoy >= fechaPuerta);
+    const hoyNumero = hoy.getFullYear() * 10000 + (hoy.getMonth() + 1) * 100 + hoy.getDate();
+    const puertaNumero = item.anio * 10000 + item.mes * 100 + item.dia;
+    const disponible = MODO_PRUEBA || (hoyNumero >= puertaNumero);
     const nombreMes = item.mes === 12 ? "Diciembre" : "Enero";
 
     if (item.tipo) {
